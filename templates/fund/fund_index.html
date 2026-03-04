@@ -1,0 +1,36 @@
+<!-- fund/templates/fund/fund_index.html-->
+{% extends "base.html" %}
+
+{%block page_content%}
+<h1> Funds</h1>
+<div class="row">
+    {% for fund in funds %}
+        <div class="col-md-4">
+            <div class="card border-success mb-3 text-center" style="max-width : 20rem"> 
+                <h5 class="card-header bg-light border-success "> {{fund.fundname}}</h5>
+                <div class="card-body text-success">
+                    <h6 class="card-subtitle mb-2 text-success"> {{fund.funddisplayname }}</h6>
+                    <h7 class="card-subtitle mb-2 text-success">  {{fund.fundbasecurrencycode }}</h7>
+                
+                    <p class="card-text text-success">{{fund.get_navcyclecode_display}}</p>
+                    <p class="card-text text-primary">{{fund.get_fundtypecode_display}}</p>
+                    <p class="card-text text-primary">{{fund.get_fundstatuscode_display}}</p>
+                    <p class="card-text text-primary">{{fund.get_fundplatformcode_display}}</p>
+                </div>
+                <select class="selectpicker" multiple>
+                        Application  : <br/> {% for application in fund.applications.all %} 
+                                                <option> {{ application.zaisapplicationname}} <br/> </option>           
+                                             {%endfor%}
+                </select>
+                <div class="card-footer bg-light text-success">
+                        <p> {{fund.add_date|date:"Y-M-d"}}</p>                         
+                        <a href = "{% url 'fund_detail' fund.pk %}"
+                        class="btn btn-primary">
+                        Read More
+                    </a>
+                </div>     
+            </div>
+        </div>
+    {% endfor %}
+</div>
+  {% endblock %}

@@ -1,0 +1,22 @@
+<!-- fund/templates/fund/fund_detail.html -->
+{% extends "base.html" %}
+
+{% block page_content %}
+
+<h1> {{ counterparty.counterpartyname }}</h1>
+<div class="row">
+     
+        <h5>Counterparty Name : {{counterparty.counterpartyname}} </h5>
+        <p>Settlement Method : {{counterparty.get_settlementmethod_display }}</p>
+        <p>DTC Account No : {{counterparty.dtcaccountno }} </p>
+        <p>Euroclear Account No : {{counterparty.euroclearaccountno }} </p>
+        <p>Clearstream Account No : {{counterparty.clearstreamsaccountno }} </p>
+        <p>Other Account No : {{counterparty.othersaccountno }} </p>
+        <p>Is Physical : {{counterparty.get_physicalaccountno_display }} </p>
+
+        <p>Add Date : {{counterparty.add_date}}</p>
+        <p>Add User : {{counterparty.add_user}}</p>
+        <p>Status : {{counterparty.counterpartystatus }}</p>
+    </div>
+</div>
+{% endblock page_content %}

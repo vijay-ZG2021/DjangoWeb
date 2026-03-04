@@ -1,0 +1,35 @@
+<!-- fund/templates/fund/fund_index.html-->
+{% extends "base.html" %}
+
+{% block page_content %}
+<h1> Counterparties</h1>
+<div class="row">
+    {% for counterparty in counterparties %}
+        <div class="col-md-3">
+            <div class="card border-info mb-4 text-left" style="max-width : 20rem"> 
+                <h5 class="card-header bg-light border-info "> {{counterparty.counterpartyname}}</h5>
+                <div class="card-body text-info">
+                    <p><h6 class="card-subtitle mb-2 text-info">Settlement Method : {{counterparty.get_settlementmethod_display }}</h6></p>
+                    <p><h7 class="card-subtitle mb-2 text-info">DTC A/c#:  {{counterparty.dtcaccountno }}</h7></p>
+                    <p><h7 class="card-subtitle mb-2 text-info">Euroclear A/c#:  {{counterparty.euroclearaccountno }}</h7></p>
+                    <p><h7 class="card-subtitle mb-2 text-info">Clearstream A/c# :  {{counterparty.clearstreamsaccountno }}</h7></p>
+                    <p><h7 class="card-subtitle mb-2 text-info">Other A/c#  {{counterparty.othersaccountno }}</h7></p>
+
+
+                    <p class="card-text text-info">Is Prime Broker : {{counterparty.isprimebroker }}</p>
+                    <p class="card-text text-primary">Status : {{counterparty.counterpartystatus }}</p>
+               
+                </div>
+                    <div class="card-footer bg-light text-info">
+                        <p> {{counterparty.add_date }}</p>                         
+                        <a href = "{% url 'counterparty_detail' counterparty.pk %}"
+                        class="btn btn-primary">
+                        Read More
+                    </a>
+                    </div>    
+                   
+                </div>
+        </div>
+        {% endfor %}
+</div>
+{% endblock %}

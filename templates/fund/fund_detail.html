@@ -1,0 +1,31 @@
+<!-- fund/templates/fund/fund_detail.html -->
+{% extends "base.html" %}
+
+{% block page_content %}
+
+<h1> {{ fund.title }}</h1>
+<div class="row">
+     
+        <h5>Fund Name : {{fund.fundname}} </h5>
+        <p>Display Name : {{fund.funddisplayname}}</p>
+        <p>Currency : {{fund.fundbasecurrencycode}}</p>
+        
+        <p>Fund Platform : {{fund.get_fundplatformcode_display}}</p>
+        <p>Nav Cycle : {{fund.get_navcyclecode_display}}</p>
+        <p>Add Date : {{fund.add_date|date:"Y-M-d"}}</p>
+        <p>Add User : {{fund.add_user}}</p>
+        <p>Status : {{fund.get_fundstatuscode_display}}</p>
+        <!-- {% for application in fund.application.all %} 
+                <input type="checkbox" id="1" name="1" value="value_1">{{application.zaisapplicationname}}
+        {%endfor%} -->
+        <select class="selectpicker" multiple>
+         
+                Application  : <br/> {% for application in fund.applications.all %} 
+                                        <option> {{ application.zaisapplicationname}} <br/> </option>           
+                                     {%endfor%}
+        </select>         
+            
+    </div>
+    </div>
+</div>
+{% endblock page_content %}

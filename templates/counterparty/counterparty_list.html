@@ -1,0 +1,39 @@
+<!-- fund/templates/fund/fund_index.html-->
+{% extends "base.html" %}
+
+{% block page_content %}
+<h1> Counterparties</h1>
+<div class="table-responsive">
+<table class="table table-striped">
+    <thead class="thead-dark">
+    <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Settlement Method</th>
+        <th scope="col">DTC A/c#</th>
+        <th scope="col">Clearstream A/c#</th>
+        <th scope="col">Is Physical</th>
+        <th scope="col">Status</th>
+    </tr>
+</thead>
+<tbody>
+    {%for counterparty in counterparty_list %}
+    <tr scope ="row">
+        <td>{{counterparty.counterpartyname}}</td>
+        <td>{{counterparty.get_settlementmethod_display}}</td>
+        <td>{{counterparty.dtcaccountno}}</td>
+        <td>{{counterparty.clearstreamsaccountno}}</td>
+        <td>{{counterparty.physicalaccountno}}</td>
+         
+        <td>
+            {% if  counterparty.counterpartystatus   %}
+                <input type = "checkbox" checked>
+            {% else %}    
+                <input type = "checkbox" >
+            {% endif %}
+            </td>
+    </tr>
+    {% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock page_content %}
